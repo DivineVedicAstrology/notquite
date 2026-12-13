@@ -3,10 +3,20 @@ import { z } from "zod";
 import { getSql } from "@/lib/db";
 import { authMiddleware } from "@/lib/auth/middleware";
 
+export const ENQUIRY_TYPES = [
+  "Collect a work",
+  "Commission a work",
+  "Licence an existing work",
+  "Brand / UGC project",
+  "Editorial / collaboration",
+  "Something stranger",
+] as const;
+
 export const inquirySchema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(80),
   email: z.string().trim().email("Need a real email").max(120),
   studio: z.string().trim().max(80).optional(),
+  type: z.enum(ENQUIRY_TYPES).optional(),
   message: z.string().trim().min(12, "Tell me a little more").max(2000),
 });
 
@@ -17,6 +27,7 @@ export type Inquiry = {
   name: string;
   email: string;
   studio: string | null;
+  type: string | null;
   message: string;
   created_at: string;
 };
@@ -45,6 +56,9 @@ export const submitInquiry = createServerFn({ method: "POST" })
       )
       returning id
     `;
+
+    // Note: type is captured in the form but not yet persisted in the DB column.
+    // Add a migration later if you want to store it separately for the Operator Cockpit.
 
     return { ok: true as const, id: rows[0]?.id ?? 0 };
   });
