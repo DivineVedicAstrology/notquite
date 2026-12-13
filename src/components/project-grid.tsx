@@ -41,8 +41,8 @@ export function ProjectGrid({ locked }: { locked?: Category } = {}) {
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
               {locked === "UGC"
-                ? `${visible.length} stills. Hover. This is what eleven seconds looks like before your brand walks in.`
-                : `${projects.length} stills. Hover for the line behind the cut. Filter a room: editorial, cyberpunk, ocean, animal, poetic, or UGC luxury.`}
+                ? `${visible.length} stills. This is what eleven seconds looks like before your brand walks in.`
+                : `${projects.length} stills. Filter a room: editorial, cyberpunk, ocean, animal, poetic, or UGC luxury.`}
             </p>
           </div>
           <p className="font-mono text-[0.65rem] tracking-[0.22em] text-subtle uppercase">
@@ -94,7 +94,8 @@ export function ProjectGrid({ locked }: { locked?: Category } = {}) {
                   src={src(project.slug, project.image)}
                   alt={project.title}
                   className="art-frame absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                  loading="lazy"
+                  loading={i < 4 ? "eager" : "lazy"}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/25 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-95" />
                 <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
@@ -106,7 +107,7 @@ export function ProjectGrid({ locked }: { locked?: Category } = {}) {
                   <h3 className="font-display mt-2 text-2xl leading-tight text-fg md:text-3xl">
                     {project.title}
                   </h3>
-                  <p className="mt-2 max-w-md text-sm leading-relaxed text-fg/80 opacity-100 transition-[opacity,transform] duration-300 md:translate-y-1 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+                  <p className="mt-2 max-w-md text-sm leading-relaxed text-fg/80 opacity-100 md:translate-y-1 md:opacity-0 md:transition-[opacity,transform] md:duration-300 md:group-hover:translate-y-0 md:group-hover:opacity-100">
                     {project.line}
                   </p>
                 </div>
