@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/hero";
 import { ProjectGrid } from "@/components/project-grid";
+import { SeriesSection } from "@/components/series-section";
 import { AboutSection } from "@/components/about-section";
 import { SkillsSection } from "@/components/skills-section";
 import { ContactSection } from "@/components/contact-section";
@@ -13,6 +14,7 @@ function Home() {
     <main>
       <Hero />
       <ProjectGrid />
+      <SeriesSection />
       <AboutSection />
       <SkillsSection />
       <ContactSection />
