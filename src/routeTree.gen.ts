@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FoundersRouteImport } from './routes/founders'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as ApiArtSlotRouteImport } from './routes/api/art/$slot'
@@ -18,6 +19,11 @@ import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FoundersRoute = FoundersRouteImport.update({
+  id: '/founders',
+  path: '/founders',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -43,6 +49,7 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/founders': typeof FoundersRoute
   '/login': typeof LoginRoute
   '/studio': typeof StudioRoute
   '/api/art/$slot': typeof ApiArtSlotRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/founders': typeof FoundersRoute
   '/login': typeof LoginRoute
   '/studio': typeof StudioRoute
   '/api/art/$slot': typeof ApiArtSlotRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/founders': typeof FoundersRoute
   '/login': typeof LoginRoute
   '/studio': typeof StudioRoute
   '/api/art/$slot': typeof ApiArtSlotRoute
@@ -65,14 +74,24 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/studio' | '/api/art/$slot' | '/api/auth/$'
+  fullPaths:
+    '/' | '/founders' | '/login' | '/studio' | '/api/art/$slot' | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/studio' | '/api/art/$slot' | '/api/auth/$'
-  id: '__root__' | '/' | '/login' | '/studio' | '/api/art/$slot' | '/api/auth/$'
+  to:
+    '/' | '/founders' | '/login' | '/studio' | '/api/art/$slot' | '/api/auth/$'
+  id:
+    | '__root__'
+    | '/'
+    | '/founders'
+    | '/login'
+    | '/studio'
+    | '/api/art/$slot'
+    | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FoundersRoute: typeof FoundersRoute
   LoginRoute: typeof LoginRoute
   StudioRoute: typeof StudioRoute
   ApiArtSlotRoute: typeof ApiArtSlotRoute
@@ -86,6 +105,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/founders': {
+      id: '/founders'
+      path: '/founders'
+      fullPath: '/founders'
+      preLoaderRoute: typeof FoundersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -121,6 +147,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FoundersRoute: FoundersRoute,
   LoginRoute: LoginRoute,
   StudioRoute: StudioRoute,
   ApiArtSlotRoute: ApiArtSlotRoute,
