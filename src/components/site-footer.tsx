@@ -13,7 +13,7 @@ export function SiteFooter() {
         <div className="md:col-span-5">
           <p className="font-display text-3xl text-fg italic">notquite</p>
           <p className="font-display mt-3 text-xl text-muted italic">
-            real enough to believe.
+            Reality, unfinished.
           </p>
           <p className="mt-6 max-w-xs text-sm leading-relaxed text-subtle">
             Rahul Sharma. Not quite photographs. Not quite paintings. Not
@@ -72,11 +72,6 @@ export function SiteFooter() {
             <li>
               <a href="#contact" className="text-sm text-muted transition-colors hover:text-fg">
                 Collaborate
-              </a>
-            </li>
-            <li>
-              <a href="/login" className="text-sm text-muted transition-colors hover:text-fg">
-                Sign in
               </a>
             </li>
           </ul>
