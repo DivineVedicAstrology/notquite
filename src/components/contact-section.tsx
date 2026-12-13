@@ -45,8 +45,10 @@ export function ContactSection() {
             a line, not a pitch.
           </h2>
           <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
-            Brands, founders, fellow makers. Send three words and a product.
-            You get an exclusive luxury test film. A ritual, not a deck.
+            Brands, founders, collectors, fellow makers. Send three words and a product for an exclusive luxury test film, or a series name and one sentence for an original still, limited series, or commissioned world.
+          </p>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
+            Not UGC. Not a test film. A finished cut that remains unfinished.
           </p>
           <p className="mt-8 font-mono text-[0.65rem] tracking-[0.2em] text-subtle uppercase">
             Response within 48 hours
@@ -96,17 +98,17 @@ export function ContactSection() {
                 </Field>
               </div>
               <Field
-                label="Studio / brand"
+                label="Studio / brand / collector"
                 error={form.formState.errors.studio?.message}
               >
                 <Input placeholder="Optional" {...form.register("studio")} />
               </Field>
               <Field
-                label="The scene"
+                label="The scene or series"
                 error={form.formState.errors.message?.message}
               >
                 <Textarea
-                  placeholder="Three words. A product. A feeling you want inhabited."
+                  placeholder="Three words and a product, or a series name and one sentence about what you want it to do."
                   {...form.register("message")}
                 />
               </Field>
