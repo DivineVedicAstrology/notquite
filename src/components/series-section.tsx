@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 const series = [
   {
     id: "unfinished-cut",
+    slug: "the-unfinished-cut",
     title: "The Unfinished Cut",
     statement:
       "Every frame is a scene the edit almost cut. These works keep the moment just before the cut lands — the corridor that loops, the identity that fractures, the thought that dresses itself differently each time you look.",
@@ -12,6 +13,7 @@ const series = [
   },
   {
     id: "ritual-without-crew",
+    slug: "ritual-without-crew",
     title: "Ritual Without Crew",
     statement:
       "Eleven seconds. No crew. No flights. A product, a garment, or a place is allowed to inhabit a world that already exists. The film does not sell. It seduces by simply staying in the room.",
@@ -21,6 +23,7 @@ const series = [
   },
   {
     id: "looking-back",
+    slug: "looking-back",
     title: "Looking Back",
     statement:
       "The image starts looking. Mirrors, faces, and surfaces that refuse to stay passive. You glance once; something glances back a fraction later. The question is no longer who is watching whom.",
@@ -59,6 +62,13 @@ export function SeriesSection() {
                 Provenance
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted">{s.provenance}</p>
+              <Link
+                to="/series/$slug"
+                params={{ slug: s.slug }}
+                className="mt-6 inline-flex items-center font-mono text-[0.62rem] tracking-[0.18em] text-fg uppercase underline-offset-4 hover:underline"
+              >
+                Enter the series →
+              </Link>
             </article>
           ))}
         </div>
@@ -74,10 +84,10 @@ export function SeriesSection() {
             Original stills, limited series, and commissioned visual worlds. Not UGC. Not a test film.
           </p>
           <Link
-            to="/#contact"
+            to="/acquire"
             className="mt-8 inline-flex items-center font-mono text-[0.65rem] tracking-[0.22em] text-fg uppercase underline-offset-4 hover:underline"
           >
-            Enquire about a series or still →
+            Enter the acquisition room →
           </Link>
         </div>
       </div>
