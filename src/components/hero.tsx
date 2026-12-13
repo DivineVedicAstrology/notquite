@@ -10,6 +10,7 @@ export function Hero() {
         src={src("hero", "/art/rahul-hero.jpg")}
         alt="Rahul Sharma in a dark gallery before a celestial painting"
         className="absolute inset-0 size-full object-cover object-left md:object-center"
+        loading="eager"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/55 to-bg/25" />
       <div className="absolute inset-0 bg-gradient-to-r from-bg/70 via-transparent to-bg/40" />
@@ -23,12 +24,10 @@ export function Hero() {
           notquite
         </h1>
         <p className="rise-in rise-in-2 font-display mt-3 max-w-xl text-2xl text-fg/80 italic md:text-3xl">
-          real enough to believe.
+          Reality, unfinished.
         </p>
         <p className="rise-in rise-in-3 mt-6 max-w-lg text-sm leading-relaxed text-muted md:text-base">
-          Rahul Sharma. Images that sit between photograph and painting:
-          cinematic, surreal, glitch. Not quite reality. Close enough to
-          want.
+          Images reality could not have volunteered. AI art by Rahul Sharma.
         </p>
         <div className="rise-in rise-in-4 mt-10 flex flex-wrap items-center gap-3">
           <a
