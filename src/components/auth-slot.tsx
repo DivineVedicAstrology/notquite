@@ -16,15 +16,8 @@ export function AuthSlot({ compact = false }: { compact?: boolean }) {
   }
 
   if (!user) {
-    if (pathname === "/login") return null;
-    return (
-      <Link
-        to="/login"
-        className="inline-flex h-11 items-center text-sm tracking-[0.12em] text-fg/80 uppercase transition-colors duration-150 hover:text-fg"
-      >
-        Sign in
-      </Link>
-    );
+    // Public Sign in link removed. Login route remains available at /login.
+    return null;
   }
 
   const label = user.displayName ?? user.primaryEmail ?? "Studio";
