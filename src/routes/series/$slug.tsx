@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getSeries } from "@/lib/data/series";
 import { projects } from "@/lib/data/projects";
+import { getAvailability } from "@/lib/data/availability";
 import { useSiteArt } from "@/lib/art-context";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -79,20 +80,22 @@ function SeriesPage() {
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {works.map((work) =>
               work ? (
-                <article key={work.slug} className="group">
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
-                    <img
-                      src={src(work.slug, work.image)}
-                      alt={work.title}
-                      className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <h3 className="font-display mt-4 text-xl text-fg italic">{work.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{work.line}</p>
-                  <p className="mt-2 font-mono text-[0.6rem] tracking-[0.16em] text-subtle uppercase">
-                    Available to enquire
-                  </p>
-                </article>
+                <Link key={work.slug} to="/work/$slug" params={{ slug: work.slug }} className="group">
+                  <article>
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-lg">
+                      <img
+                        src={src(work.slug, work.image)}
+                        alt={work.title}
+                        className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <h3 className="font-display mt-4 text-xl text-fg italic">{work.title}</h3>
+                    <p className="mt-2 text-sm text-muted">{work.line}</p>
+                    <p className="mt-2 font-mono text-[0.6rem] tracking-[0.16em] text-subtle uppercase">
+                      {getAvailability(work.slug).replace("_", " ")}
+                    </p>
+                  </article>
+                </Link>
               ) : null
             )}
           </div>
