@@ -51,6 +51,9 @@ export function ContactSection() {
           <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
             Collect a work. Commission a world. Licence an existing still. Or put a product inside one.
           </p>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
+            Test film turnaround: 24 hours.
+          </p>
           <p className="mt-8 font-mono text-[0.65rem] tracking-[0.2em] text-subtle uppercase">
             Response within 48 hours
           </p>
@@ -66,8 +69,7 @@ export function ContactSection() {
                 Noted. Almost sent back already.
               </h3>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
-                Thank you. I will read it slowly, then all at once. Real
-                enough to believe.
+                Thank you. I will read it slowly, then all at once.
               </p>
             </div>
           ) : (
@@ -109,6 +111,12 @@ export function ContactSection() {
               <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={form.formState.isSubmitting}>
                 {form.formState.isSubmitting ? "Sending…" : "Send the scene"}
               </Button>
+              <p className="text-xs text-muted">
+                Prefer email?{" "}
+                <a href="mailto:notquiterealart@gmail.com" className="underline-offset-2 hover:underline">
+                  notquiterealart@gmail.com
+                </a>
+              </p>
             </form>
           )}
         </div>
