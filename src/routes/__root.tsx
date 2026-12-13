@@ -25,7 +25,7 @@ export const Route = createRootRoute({
         content:
           "NotQuiteReal: AI art by Rahul Sharma. Images reality could not have volunteered. Reality, unfinished.",
       },
-      { property: "og:image", content: "/og.jpg" },
+      { property: "og:image", content: "https://notquitereal.art/og.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#08080a" },
     ],
