@@ -6,7 +6,7 @@ import { ArtProvider } from "@/lib/art-context";
 import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "notquite";
+const APP_NAME = "NotQuiteReal: AI art by Rahul Sharma";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -17,8 +17,16 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "notquite. Rahul Sharma. Not quite photographs. Not quite paintings. Not quite reality.",
+          "NotQuiteReal: AI art by Rahul Sharma. Images reality could not have volunteered. Reality, unfinished.",
       },
+      { property: "og:title", content: APP_NAME },
+      {
+        property: "og:description",
+        content:
+          "NotQuiteReal: AI art by Rahul Sharma. Images reality could not have volunteered. Reality, unfinished.",
+      },
+      { property: "og:image", content: "/og.jpg" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#08080a" },
     ],
     links: [
@@ -42,6 +50,24 @@ function RootDocument() {
     <html lang="en" className="antialiased" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Person",
+            name: "Rahul Sharma",
+            url: "https://notquitereal.art",
+            jobTitle: "AI artist",
+            description: "AI art by Rahul Sharma. Reality, unfinished.",
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "NotQuiteReal",
+            url: "https://notquitereal.art",
+          })}
+        </script>
       </head>
       <body>
         <PreviewHostBridge />
