@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { inquirySchema, submitInquiry, type InquiryInput } from "@/lib/contact";
+import { inquirySchema, submitInquiry, ENQUIRY_TYPES, type InquiryInput } from "@/lib/contact";
 import { useCurrentUser } from "@/lib/auth/use-current-user";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,6 +19,7 @@ export function ContactSection() {
       name: user?.displayName ?? "",
       email: user?.primaryEmail ?? "",
       studio: "",
+      type: undefined,
       message: "",
     },
   });
@@ -45,10 +46,10 @@ export function ContactSection() {
             a line, not a pitch.
           </h2>
           <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
-            Brands, founders, collectors, fellow makers. Send three words and a product for an exclusive luxury test film, or a series name and one sentence for an original still, limited series, or commissioned world.
+            Brands, founders, collectors, fellow makers. Tell me what brought you here, then the rest.
           </p>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
-            Not UGC. Not a test film. A finished cut that remains unfinished.
+            Collect a work. Commission a world. Licence an existing still. Or put a product inside one.
           </p>
           <p className="mt-8 font-mono text-[0.65rem] tracking-[0.2em] text-subtle uppercase">
             Response within 48 hours
@@ -74,50 +75,38 @@ export function ContactSection() {
               onSubmit={form.handleSubmit(onSubmit)}
               className="space-y-5 rounded-xl border border-border bg-surface p-6 md:p-8"
             >
+              <Field label="What brought you here?" error={form.formState.errors.type?.message}>
+                <select
+                  {...form.register("type")}
+                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <option value="">Select…</option>
+                  {ENQUIRY_TYPES.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+
               <div className="grid gap-5 sm:grid-cols-2">
-                <Field
-                  label="Name"
-                  error={form.formState.errors.name?.message}
-                >
-                  <Input
-                    autoComplete="name"
-                    placeholder="Your name"
-                    {...form.register("name")}
-                  />
+                <Field label="Name" error={form.formState.errors.name?.message}>
+                  <Input autoComplete="name" placeholder="Your name" {...form.register("name")} />
                 </Field>
-                <Field
-                  label="Email"
-                  error={form.formState.errors.email?.message}
-                >
-                  <Input
-                    type="email"
-                    autoComplete="email"
-                    placeholder="you@studio.com"
-                    {...form.register("email")}
-                  />
+                <Field label="Email" error={form.formState.errors.email?.message}>
+                  <Input type="email" autoComplete="email" placeholder="you@studio.com" {...form.register("email")} />
                 </Field>
               </div>
-              <Field
-                label="Studio / brand / collector"
-                error={form.formState.errors.studio?.message}
-              >
+              <Field label="Studio / brand / collector" error={form.formState.errors.studio?.message}>
                 <Input placeholder="Optional" {...form.register("studio")} />
               </Field>
-              <Field
-                label="The scene or series"
-                error={form.formState.errors.message?.message}
-              >
+              <Field label="The scene or series" error={form.formState.errors.message?.message}>
                 <Textarea
-                  placeholder="Three words and a product, or a series name and one sentence about what you want it to do."
+                  placeholder="Series name, still title, or three words and a product. One sentence about what you want it to do."
                   {...form.register("message")}
                 />
               </Field>
-              <Button
-                type="submit"
-                size="lg"
-                className="w-full sm:w-auto"
-                disabled={form.formState.isSubmitting}
-              >
+              <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={form.formState.isSubmitting}>
                 {form.formState.isSubmitting ? "Sending…" : "Send the scene"}
               </Button>
             </form>
